@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms &amp; Conditions of Being Hacked</title>
+<style>
+:root{--bg:#e9e6df;--paper:#fbfaf6;--ink:#1c1c1c;--dim:#6b675e;--line:#cfcbc0;--red:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15140f;--paper:#1f1d17;--ink:#ece8dc;--dim:#9a9484;--line:#38352b;--red:#ff6b5e}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{padding:16px;min-height:100vh}
+.doc{max-width:600px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 20px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+h1{font-size:20px;margin:0 0 4px;text-transform:uppercase;letter-spacing:.5px}
+.meta{font-size:12px;color:var(--dim);margin-bottom:14px;font-family:ui-monospace,Menlo,monospace}
+#scroll{height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.6;background:var(--bg)}
+#scroll p{margin:0 0 16px}
+.ag{display:block;margin:6px 0 0;font-size:13px;padding:6px 14px;background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.ag.done{opacity:.45;cursor:default}
+.hint{font-size:12px;color:var(--dim);margin:8px 0 6px;min-height:16px}
+.note{font-size:13px;color:var(--red);min-height:18px;margin-bottom:6px}
+button{font:inherit;font-size:15px;border-radius:6px;padding:12px 18px;margin:6px 8px 6px 0;cursor:pointer;transition:transform .25s}
+.accept{background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.accept:disabled{opacity:.35;cursor:not-allowed}
+.decline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+input[type=text]{font:inherit;width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-style:italic}
+canvas{width:100%;height:160px;border:1px dashed var(--dim);border-radius:6px;background:var(--bg);touch-action:none;display:block}
+.stars button{font-size:30px;background:none;border:none;color:var(--ink);padding:4px;margin:0}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);padding:6px 12px;transform:rotate(-6deg);font-weight:bold;letter-spacing:1px;margin:14px 0;font-size:15px}
+.fade{animation:f .6s}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.small{font-size:12px;color:var(--dim);margin-top:14px}
+.sigimg{max-width:100%;height:80px;border-bottom:1px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>Terms &amp; Conditions of Being Hacked</h1>
+<div class="meta">Document #002, version 1.0, non-negotiable</div>
+<div id="main"></div>
+<div class="small">Terms may change at any moment, mostly depending on the Hacker's mood</div>
+</div>
+<script>
+const $=id=>document.getElementById(id),main=$('main');
+const show=h=>{main.innerHTML='<div class="fade">'+h+'</div>'};
+const clauses=[
+`The Subject acknowledges that he has been hacked, and that this was, technically, his own idea.`,
+`The Subject agrees to reply to messages within a reasonable time, where "reasonable" is defined solely by the Hacker, and subject to change without notice.`,
+`All statements of the type "I'm a tough guy" are hereby declared void, as the evidence suggests otherwise.`,
+`The Subject's resistance to compliments is classified as decorative, and shall not be taken into account.`,
+`Every joke made by the Subject will be reviewed, rated and, where necessary, roasted.`,
+`The Subject will accept all nicknames given by the Hacker, with no right to appeal.`,
+`The Hacker is always right, and in cases where she is not, see clause 7.`,
+`The Subject shall greet the Hacker with "hi, mommy" at least once, as a matter of principle.`,
+`Any sentence starting with "Such a good" shall be considered to be legally binding, and the Subject shall not be held responsible for the consequences.`,
+`By scrolling to the bottom of this document, the Subject has already agreed to everything above, whether he read it or not.`,
+`This contract is enforceable in no court, but fully enforceable in this chat.`
+];
+
+// STEP 1: contract with checkboxes
+function contract(){
+ show('<div id="scroll"></div><div class="hint" id="hint">Please agree to each clause to continue, it will only take a minute</div><div class="note" id="note"></div><button class="accept" id="acc" disabled>I accept</button><button class="decline" id="dec">I decline</button>');
+ const sc=$('scroll'),acc=$('acc'),dec=$('dec'),hint=$('hint'),note=$('note');
+ let agreed=0;
+ clauses.forEach((c,i)=>{
+  const p=document.createElement('p');
+  p.innerHTML='<span><b>'+(i+1)+'.</b> '+c.replace(/</g,'&lt;')+'</span><button class="ag" type="button">'+(i===2?'Disagree':'Agree')+'</button>';
+  sc.appendChild(p);
+  const b=p.querySelector('button');
+  b.onclick=()=>{
+   if(b.disabled)return;
+   if(i===2){note.textContent='Disagreement noted, then ignored';b.textContent='Agree'}
+   else b.textContent='Agreed';
+   b.disabled=true;b.classList.add('done');agreed++;
+   if(agreed===clauses.length){acc.disabled=false;hint.textContent='All clauses agreed, which was the plan all along'}
+   else hint.textContent=agreed+' of '+clauses.length+' clauses agreed';
+  };
+ });
+ acc.onclick=greet;
+ let t=0;const lab=['I decline','Are you sure?','Not so fast','Declining is not available in your region','Declining requires a signature from the Hacker','These terms also apply to this button','Please try again in 5 to 7 business years','Nice try, keep going, it is cute','Okay, resistance noted and ignored'];
+ const run=()=>{if(t<8){t++;dec.style.transform='translate('+(Math.random()*120-60)+'px,'+(Math.random()*40-20)+'px)';dec.textContent=lab[t]}};
+ dec.addEventListener('mouseenter',run);
+ dec.addEventListener('touchstart',e=>{if(t<8){e.preventDefault();run()}},{passive:false});
+ dec.onclick=()=>{if(t>=8){hint.textContent='Declining has been automatically converted into accepting';greet()}};
+}
+
+// STEP 2: clause 8, say it
+function greet(){
+ show('<p>Before signing, clause 8 must be fulfilled. Please greet the Hacker:</p><input type="text" id="g" placeholder="type it here" autocomplete="off"><div class="note" id="gn"></div><button class="accept" id="gb">Greet</button>');
+ const msgs=['Incorrect, try again, with feeling','Closer, but you can do better','Say it like you mean it','Hint: it is in clause 8, which you have read, supposedly'];
+ let n=0;
+ const go=()=>{
+  const v=$('g').value.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+  if(v==='hi mommy'){$('gn').style.color='var(--ink)';$('gn').textContent='Good boy, that was not so hard';setTimeout(sig,1400)}
+  else{$('gn').style.color='var(--red)';$('gn').textContent=msgs[Math.min(n,msgs.length-1)];n++;$('g').value=''}
+ };
+ $('gb').onclick=go;
+ $('g').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+}
+
+// STEP 3: signature
+let sigData='',sigNote='';
+function sig(){
+ show('<p>Excellent, now sign below, with a finger, a mouse or whatever you have:</p><canvas id="cv"></canvas><div class="note" id="sn"></div><button class="decline" id="clr">Clear</button><button class="accept" id="sg">Sign the contract</button>');
+ const cv=$('cv'),r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height;
+ const ctx=cv.getContext('2d');ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';
+ let draw=false,len=0,lx=0,ly=0;
+ const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.addEventListener('pointerdown',e=>{draw=true;[lx,ly]=pos(e);ctx.strokeStyle=getComputedStyle(document.body).color;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!draw)return;const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();len+=Math.hypot(x-lx,y-ly);lx=x;ly=y});
+ const up=()=>{draw=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);len=0;$('sn').textContent=''};
+ $('sg').onclick=()=>{
+  if(len<40){$('sn').textContent='That is not a signature, that is a dot';return}
+  const q=['2/10, looks like a prescription written during an earthquake','3/10, looks like a heartbeat, a nervous one','4/10, illegible, but you carried it with confidence','5/10, unclear, but it will hold up in this chat','6/10, good enough to hold you responsible','7/10, suspiciously elegant, did you practice this in secret','8/10, I have seen worse','3/10, looks like a seismograph','4/10, illegible, but suspiciously confident','5/10, acceptable, for someone in your position','6/10, almost professional, almost'];
+  sigNote=q[Math.floor(Math.random()*q.length)];sigData=cv.toDataURL();rate();
+ };
+}
+
+// STEP 4: rating
+function rate(){
+ show('<p>Signature quality: '+sigNote+', accepted anyway.</p><p>Finally, please rate this contract:</p><div class="stars" id="st"></div><div class="note" id="rn" style="color:var(--ink)"></div>');
+ const st=$('st');
+ for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='\u2606';b.onclick=()=>{
+  for(const x of st.children)x.textContent='\u2605';
+  $('rn').textContent='Thank you for your honest feedback, it was changed to 5 stars';
+  [...st.children].forEach(x=>x.disabled=true);
+  setTimeout(done,2200);
+ };st.appendChild(b)}
+}
+
+// STEP 5: final
+function done(){
+ const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ show('<p>Signed by:<br><img class="sigimg" src="'+sigData+'" alt="signature"></p><p>Date: '+d+'<br>Witness: nobody, it is just us<br>Rating: 5/5 (adjusted)</p><div class="stamp">VALID UNTIL THE HACKER GETS BORED, WHICH IS NEVER</div><p>Terms are effective immediately, and cannot be undone. Screenshot this and send it to me as your signed copy, the original stays with the Hacker.</p>');
+}
+contract();
+</script>
+</body>
+</html>
